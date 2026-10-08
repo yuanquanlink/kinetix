@@ -1,0 +1,7 @@
+{
+  "envId": "kinetix-prod-d7g69tt5p561e636c",
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "cloudrun": {
+    "name": "kinetix-api"
+  }
+}

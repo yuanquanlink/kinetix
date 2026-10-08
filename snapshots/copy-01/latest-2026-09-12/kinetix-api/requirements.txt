@@ -1,0 +1,14 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+python-multipart==0.0.20
+mediapipe==0.10.21
+numpy==1.26.4
+Pillow==11.3.0
+pydantic-settings==2.10.1
+httpx==0.28.1
+# MediaPipe 的宽泛传递依赖会触发 pip 长时间回溯；这些版本与 Python 3.12/NumPy 1.26 匹配。
+jax==0.4.38
+jaxlib==0.4.38
+scipy==1.15.3
+matplotlib==3.9.4
+opencv-contrib-python==4.11.0.86

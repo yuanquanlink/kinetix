@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="panel">
+    <text class="eyebrow">STEP 01 · 静态图检测</text>
+    <text class="title">关键点索引标注器</text>
+    <text class="desc">选一张全身照，把检测到的每个关键点连同索引号画出来，用来确认「索引 → 身体部位」的对应关系。</text>
+    <button class="btn" bindtap="onChoose">选择图片并检测</button>
+    <button class="btn ghost" bindtap="onToggleLabels">{{showLabels ? '隐藏索引号' : '显示索引号'}}</button>
+    <text class="hint">{{status}}</text>
+    <text class="hint err" wx:if="{{error}}">{{error}}</text>
+  </view>
+
+  <view class="panel" wx:if="{{totalCount}}">
+    <text class="eyebrow">实测数据 · 用于建立映射表</text>
+    <view class="stat-row">
+      <text class="k">关键点总数</text>
+      <text class="v">{{totalCount}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">有效点数（置信度 ≥ 0.5）</text>
+      <text class="v">{{pointCount}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">单帧检测耗时</text>
+      <text class="v">{{detectMs}} ms</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">索引映射状态</text>
+      <text class="v">{{mapped ? '已校准' : '待校准'}}</text>
+    </view>
+  </view>
+
+  <view class="panel" wx:if="{{quality}}">
+    <text class="eyebrow">取景质量评估 · 不依赖映射，现在就能用</text>
+    <view class="check-item" wx:for="{{quality.checks}}" wx:key="key">
+      <text class="mark {{item.ok ? '' : 'bad'}}">{{item.ok ? '✓' : '✕'}}</text>
+      <text class="txt">{{item.text}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">人体占画面高度</text>
+      <text class="v">{{quality.stats.heightRatio}}%</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">平均置信度</text>
+      <text class="v">{{quality.stats.avgConfidence}}%</text>
+    </view>
+  </view>
+
+  <view class="panel" wx:if="{{imagePath}}">
+    <text class="eyebrow">标注结果</text>
+    <canvas type="2d" id="view" class="view-canvas"></canvas>
+    <text class="hint">对照每个索引号落在哪个身体部位，记录到 utils/landmarks.js 的 VK_INDEX 里。</text>
+  </view>
+</view>

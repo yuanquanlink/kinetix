@@ -1,0 +1,417 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import type { Recommendation } from "../lib/pose-analysis";
+import {
+  douyinExerciseSearch,
+  exerciseLibrary,
+  type Exercise,
+} from "../lib/training-data";
+
+type TrainingLabProps = {
+  recommendations: Recommendation[];
+  equipment: string[];
+};
+
+type ReadinessEntry = {
+  id: string;
+  date: string;
+  sleep: number;
+  energy: number;
+  soreness: number;
+  stress: number;
+  score: number;
+};
+
+type WorkoutEntry = {
+  id: string;
+  date: string;
+  exercises: string[];
+  readiness: number | null;
+  minutes: number;
+};
+
+const READINESS_KEY = "kinetix_readiness_v1";
+const WORKOUT_KEY = "kinetix_workouts_v1";
+const fallbackPlan = [
+  { id: "fallback-1", area: "肩胛控制", name: "墙面滑手", dose: "3 组 × 10 次" },
+  { id: "fallback-2", area: "核心稳定", name: "死虫式", dose: "每侧 3 组 × 8 次" },
+  { id: "fallback-3", area: "下肢力量", name: "高脚杯深蹲", dose: "3 组 × 10 次" },
+  { id: "fallback-4", area: "全身整合", name: "俯卧撑", dose: "3 组 × 8–12 次" },
+];
+
+function readLocal<T>(key: string): T[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const value = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocal<T>(key: string, value: T[]) {
+  window.localStorage.setItem(key, JSON.stringify(value));
+}
+
+function localDate(offset = 0) {
+  const value = new Date();
+  value.setDate(value.getDate() + offset);
+  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
+}
+
+function readinessLabel(score: number) {
+  if (score >= 82) return { title: "状态在线，按计划推进", detail: "今天可以保持计划重量；动作稳定时，最后一组增加 1–2 次。", mode: "推进" };
+  if (score >= 66) return { title: "保持强度，减少一点总量", detail: "主动作重量不变，每项少做一组，把余力留在 2–3 次。", mode: "维持" };
+  return { title: "今天把恢复放在进步前面", detail: "训练量降低约 20%，用活动度和低负荷动作保留节奏。", mode: "恢复" };
+}
+
+function ReadinessScale({
+  label,
+  value,
+  low,
+  high,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  low: string;
+  high: string;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <div className="readiness-scale">
+      <div className="readiness-scale-head"><strong>{label}</strong><span>{value}/5</span></div>
+      <div className="scale-points" role="group" aria-label={label}>
+        {[1, 2, 3, 4, 5].map((point) => (
+          <button
+            className={point <= value ? "active" : ""}
+            type="button"
+            key={point}
+            onClick={() => onChange(point)}
+            aria-label={`${label} ${point} 分`}
+          >
+            {point}
+          </button>
+        ))}
+      </div>
+      <div className="scale-range"><span>{low}</span><span>{high}</span></div>
+    </div>
+  );
+}
+
+function ReadinessPanel({
+  entries,
+  onSave,
+}: {
+  entries: ReadinessEntry[];
+  onSave: (entry: ReadinessEntry) => void;
+}) {
+  const [sleep, setSleep] = useState(3);
+  const [energy, setEnergy] = useState(3);
+  const [soreness, setSoreness] = useState(2);
+  const [stress, setStress] = useState(2);
+  const [saved, setSaved] = useState(false);
+  const score = Math.round(
+    ((sleep * 0.32 + energy * 0.3 + (6 - soreness) * 0.23 + (6 - stress) * 0.15) / 5) * 100,
+  );
+  const prescription = readinessLabel(score);
+  const week = Array.from({ length: 7 }, (_, index) => localDate(index - 6));
+  const byDate = new Map(entries.map((entry) => [entry.date, entry]));
+
+  const save = () => {
+    onSave({
+      id: crypto.randomUUID(),
+      date: localDate(),
+      sleep,
+      energy,
+      soreness,
+      stress,
+      score,
+    });
+    setSaved(true);
+  };
+
+  return (
+    <div className="training-panel readiness-panel">
+      <div className="training-panel-head">
+        <div><p className="eyebrow">DAILY SIGNAL</p><h3>今天适合怎么练？</h3></div>
+        <span className={`readiness-mode mode-${prescription.mode}`}>{prescription.mode}</span>
+      </div>
+      <div className="readiness-layout">
+        <div className="readiness-inputs">
+          <ReadinessScale label="睡眠" value={sleep} low="很差" high="充分" onChange={(value) => { setSleep(value); setSaved(false); }} />
+          <ReadinessScale label="精力" value={energy} low="低" high="充足" onChange={(value) => { setEnergy(value); setSaved(false); }} />
+          <ReadinessScale label="酸痛" value={soreness} low="无" high="明显" onChange={(value) => { setSoreness(value); setSaved(false); }} />
+          <ReadinessScale label="压力" value={stress} low="轻松" high="很高" onChange={(value) => { setStress(value); setSaved(false); }} />
+        </div>
+        <div className="readiness-output">
+          <div className="readiness-score"><strong>{score}</strong><span>/100</span></div>
+          <p className="eyebrow">TODAY&apos;S READINESS</p>
+          <h4>{prescription.title}</h4>
+          <p>{prescription.detail}</p>
+          <button className="button button-primary" type="button" onClick={save}>{saved ? "今日状态已记录 ✓" : "记录今日状态"}</button>
+        </div>
+      </div>
+      <div className="readiness-week" aria-label="近七天恢复度">
+        {week.map((date) => {
+          const entry = byDate.get(date);
+          return (
+            <div key={date}>
+              <i style={{ height: `${entry ? Math.max(entry.score, 18) : 8}%` }} />
+              <span>{new Date(`${date}T12:00:00`).toLocaleDateString("zh-CN", { weekday: "short" })}</span>
+              <small>{entry?.score ?? "–"}</small>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function WorkoutConsole({
+  recommendations,
+  readiness,
+  onComplete,
+}: {
+  recommendations: Recommendation[];
+  readiness: number | null;
+  onComplete: (entry: WorkoutEntry) => void;
+}) {
+  const plan = useMemo(() => {
+    if (!recommendations.length) return fallbackPlan;
+    return recommendations.slice(0, 4).map((item) => ({
+      id: item.id,
+      area: item.area,
+      name: item.exercises[0],
+      dose: item.dose,
+    }));
+  }, [recommendations]);
+  const [completed, setCompleted] = useState<string[]>([]);
+  const [restSeconds, setRestSeconds] = useState(0);
+  const [restTotal, setRestTotal] = useState(60);
+  const [sessionDone, setSessionDone] = useState(false);
+
+  useEffect(() => {
+    if (restSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setRestSeconds((current) => Math.max(0, current - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [restSeconds]);
+
+  useEffect(() => {
+    // A new body assessment should begin with a clean session checklist.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCompleted([]);
+    setSessionDone(false);
+  }, [recommendations]);
+
+  const startRest = (seconds: number) => {
+    setRestTotal(seconds);
+    setRestSeconds(seconds);
+  };
+  const minutes = Math.max(25, plan.length * 9);
+  const progress = Math.round((completed.length / plan.length) * 100);
+
+  const finish = () => {
+    if (!completed.length) return;
+    onComplete({
+      id: crypto.randomUUID(),
+      date: localDate(),
+      exercises: plan.filter((item) => completed.includes(item.id)).map((item) => item.name),
+      readiness,
+      minutes: Math.round((minutes * completed.length) / plan.length),
+    });
+    setSessionDone(true);
+  };
+
+  return (
+    <div className="training-panel workout-console">
+      <div className="training-panel-head">
+        <div><p className="eyebrow">ADAPTIVE SESSION</p><h3>{recommendations.length ? "来自本次身体地图" : "未评估时的基础课表"}</h3></div>
+        <div className="session-progress"><span>{completed.length}/{plan.length}</span><i><b style={{ width: `${progress}%` }} /></i></div>
+      </div>
+      <div className="session-list">
+        {plan.map((item, index) => {
+          const isDone = completed.includes(item.id);
+          return (
+            <button
+              className={`session-item ${isDone ? "done" : ""}`}
+              type="button"
+              key={item.id}
+              onClick={() => {
+                setSessionDone(false);
+                setCompleted((current) => isDone ? current.filter((id) => id !== item.id) : [...current, item.id]);
+                if (!isDone) startRest(60);
+              }}
+            >
+              <span className="session-check">{isDone ? "✓" : String(index + 1).padStart(2, "0")}</span>
+              <span><small>{item.area}</small><strong>{item.name}</strong></span>
+              <em>{item.dose}</em>
+            </button>
+          );
+        })}
+      </div>
+      <div className="rest-console">
+        <div className="rest-ring" style={{ "--rest-progress": `${restTotal ? (restSeconds / restTotal) * 360 : 0}deg` } as React.CSSProperties}>
+          <strong>{`${String(Math.floor(restSeconds / 60)).padStart(2, "0")}:${String(restSeconds % 60).padStart(2, "0")}`}</strong>
+          <small>REST</small>
+        </div>
+        <div>
+          <p>组间休息</p>
+          <div className="rest-presets">
+            {[45, 60, 90].map((seconds) => <button type="button" key={seconds} onClick={() => startRest(seconds)}>{seconds}s</button>)}
+            <button type="button" onClick={() => setRestSeconds(0)}>跳过</button>
+          </div>
+        </div>
+        <button className="button button-primary finish-session" type="button" disabled={!completed.length || sessionDone} onClick={finish}>
+          {sessionDone ? "训练已记录 ✓" : "完成本次训练"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ExerciseCard({ exercise }: { exercise: Exercise }) {
+  return (
+    <article className="exercise-card">
+      <div className="exercise-card-top"><span>{exercise.pattern}</span><small>{exercise.level}</small></div>
+      <h4>{exercise.name}</h4>
+      <p>{exercise.cue}</p>
+      <div className="exercise-muscles">{exercise.muscles.map((muscle) => <span key={muscle}>{muscle}</span>)}</div>
+      <div className="exercise-card-bottom">
+        <strong>{exercise.prescription}</strong>
+        <a href={douyinExerciseSearch(exercise.searchQuery)} target="_blank" rel="noreferrer" aria-label={`在抖音搜索 ${exercise.name}`}>看动作 ↗</a>
+      </div>
+    </article>
+  );
+}
+
+function LibraryPanel({ equipment }: { equipment: string[] }) {
+  const [search, setSearch] = useState("");
+  const [area, setArea] = useState("全部");
+  const [onlyAvailable, setOnlyAvailable] = useState(true);
+  const areas = ["全部", "上肢", "核心", "下肢", "活动度", "心肺"];
+  const visible = exerciseLibrary.filter((exercise) => {
+    const matchesSearch = `${exercise.name}${exercise.pattern}${exercise.muscles.join("")}`.toLowerCase().includes(search.trim().toLowerCase());
+    const matchesArea = area === "全部" || exercise.area === area;
+    const matchesEquipment = !onlyAvailable || exercise.equipment.some((item) => equipment.includes(item) || (equipment.includes("健身房") && item !== "弹力带"));
+    return matchesSearch && matchesArea && matchesEquipment;
+  });
+
+  return (
+    <div className="library-panel" id="library">
+      <div className="library-toolbar">
+        <label className="exercise-search">
+          <span>⌕</span>
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="搜索动作、肌群或模式" aria-label="搜索动作" />
+        </label>
+        <div className="library-areas">
+          {areas.map((item) => <button className={area === item ? "active" : ""} type="button" key={item} onClick={() => setArea(item)}>{item}</button>)}
+        </div>
+        <button className={`available-toggle ${onlyAvailable ? "active" : ""}`} type="button" onClick={() => setOnlyAvailable((current) => !current)}><i />只看我的器械</button>
+      </div>
+      <div className="library-count"><span>{String(visible.length).padStart(2, "0")}</span> 个可用动作</div>
+      {visible.length ? (
+        <div className="exercise-grid">{visible.map((exercise) => <ExerciseCard exercise={exercise} key={exercise.id} />)}</div>
+      ) : (
+        <div className="library-empty"><strong>当前条件下没有匹配动作</strong><span>关闭“只看我的器械”，或换一个搜索词。</span></div>
+      )}
+    </div>
+  );
+}
+
+function ActivityPanel({ workouts }: { workouts: WorkoutEntry[] }) {
+  const days = Array.from({ length: 28 }, (_, index) => localDate(index - 27));
+  const counts = new Map<string, number>();
+  workouts.forEach((entry) => counts.set(entry.date, (counts.get(entry.date) ?? 0) + entry.minutes));
+  const totalMinutes = workouts.reduce((total, entry) => total + entry.minutes, 0);
+  const trainedDays = new Set(workouts.map((entry) => entry.date)).size;
+  let streak = 0;
+  for (let offset = 0; offset > -60; offset -= 1) {
+    if (counts.has(localDate(offset))) streak += 1;
+    else if (offset < 0 || counts.size > 0) break;
+  }
+
+  return (
+    <div className="activity-panel">
+      <div className="activity-stats">
+        <div><strong>{workouts.length}</strong><span>完成训练</span></div>
+        <div><strong>{totalMinutes}</strong><span>累计分钟</span></div>
+        <div><strong>{trainedDays}</strong><span>训练日</span></div>
+        <div><strong>{streak}</strong><span>连续天数</span></div>
+      </div>
+      <div className="activity-map-head"><p className="eyebrow">LOCAL ACTIVITY · 28 DAYS</p><span>仅保存在本设备</span></div>
+      <div className="activity-map" aria-label="近二十八天训练热力图">
+        {days.map((date) => {
+          const minutes = counts.get(date) ?? 0;
+          const level = minutes === 0 ? 0 : minutes < 25 ? 1 : minutes < 45 ? 2 : 3;
+          return <span className={`level-${level}`} key={date} title={`${date} · ${minutes} 分钟`} />;
+        })}
+      </div>
+      <div className="recent-sessions">
+        {workouts.slice(0, 4).map((entry) => (
+          <article key={entry.id}>
+            <span>{new Date(`${entry.date}T12:00:00`).toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" })}</span>
+            <p>{entry.exercises.join(" · ")}</p>
+            <strong>{entry.minutes} MIN</strong>
+          </article>
+        ))}
+        {!workouts.length && <div className="activity-empty">完成第一节训练后，这里会形成你的训练节奏。</div>}
+      </div>
+    </div>
+  );
+}
+
+export default function TrainingLab({ recommendations, equipment }: TrainingLabProps) {
+  const [tab, setTab] = useState<"today" | "library" | "activity">("today");
+  const [readinessEntries, setReadinessEntries] = useState<ReadinessEntry[]>([]);
+  const [workouts, setWorkouts] = useState<WorkoutEntry[]>([]);
+
+  useEffect(() => {
+    // Local-first logs are deliberately loaded after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReadinessEntries(readLocal<ReadinessEntry>(READINESS_KEY));
+    setWorkouts(readLocal<WorkoutEntry>(WORKOUT_KEY));
+  }, []);
+
+  const saveReadiness = (entry: ReadinessEntry) => {
+    setReadinessEntries((current) => {
+      const next = [entry, ...current.filter((item) => item.date !== entry.date)].slice(0, 60);
+      writeLocal(READINESS_KEY, next);
+      return next;
+    });
+  };
+  const saveWorkout = (entry: WorkoutEntry) => {
+    setWorkouts((current) => {
+      const next = [entry, ...current].slice(0, 120);
+      writeLocal(WORKOUT_KEY, next);
+      return next;
+    });
+  };
+
+  const latestReadiness = readinessEntries.find((entry) => entry.date === localDate())?.score ?? null;
+
+  return (
+    <section className="training-lab" id="training">
+      <div className="training-lab-heading">
+        <div><p className="eyebrow">KINETIX TRAINING LOOP</p><h2>评估只是起点。<br />训练才产生变化。</h2></div>
+        <p>状态决定今天练多少，身体地图决定优先练什么。训练记录留在你的设备上，下一次打开仍可继续。</p>
+      </div>
+      <div className="training-tabs" role="tablist" aria-label="训练台视图">
+        <button className={tab === "today" ? "active" : ""} type="button" role="tab" aria-selected={tab === "today"} onClick={() => setTab("today")}><span>01</span>今日训练</button>
+        <button className={tab === "library" ? "active" : ""} type="button" role="tab" aria-selected={tab === "library"} onClick={() => setTab("library")}><span>02</span>动作库</button>
+        <button className={tab === "activity" ? "active" : ""} type="button" role="tab" aria-selected={tab === "activity"} onClick={() => setTab("activity")}><span>03</span>训练节奏</button>
+      </div>
+      {tab === "today" && (
+        <div className="today-grid">
+          <ReadinessPanel entries={readinessEntries} onSave={saveReadiness} />
+          <WorkoutConsole recommendations={recommendations} readiness={latestReadiness} onComplete={saveWorkout} />
+        </div>
+      )}
+      {tab === "library" && <LibraryPanel equipment={equipment.length ? equipment : ["徒手"]} />}
+      {tab === "activity" && <ActivityPanel workouts={workouts} />}
+    </section>
+  );
+}

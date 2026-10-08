@@ -1,0 +1,153 @@
+/* KINETIX 视觉基调：深墨黑画布 + 荧光绿信号色（与 Web 版 globals.css 对齐） */
+page {
+  --canvas: #080a09;
+  --surface-1: #0f1210;
+  --surface-2: #151916;
+  --surface-3: #1b201c;
+  --line: #262c27;
+  --line-strong: #3a423b;
+  --ink: #f4f7f2;
+  --ink-muted: #b5bdb4;
+  --ink-subtle: #737c74;
+  --signal: #c9ff38;
+  --signal-ink: #101408;
+  --danger: #ff7b72;
+  --warning: #ffcb66;
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.page {
+  padding-bottom: 60rpx;
+}
+
+.panel {
+  margin: 24rpx;
+  padding: 28rpx;
+  background: var(--surface-1);
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10rpx;
+  color: var(--ink-subtle);
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.title {
+  display: block;
+  margin-bottom: 12rpx;
+  color: var(--ink);
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.desc {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92rpx;
+  margin-top: 24rpx;
+  padding: 0 32rpx;
+  background: var(--signal);
+  color: var(--signal-ink);
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn.ghost {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1rpx solid var(--line-strong);
+}
+
+.hint {
+  display: block;
+  margin-top: 16rpx;
+  color: var(--ink-subtle);
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+.warn {
+  color: var(--warning);
+}
+
+.err {
+  color: var(--danger);
+}
+
+.mono {
+  font-family: monospace;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.stat-row .k {
+  color: var(--ink-muted);
+  font-size: 24rpx;
+}
+
+.stat-row .v {
+  color: var(--signal);
+  font-size: 30rpx;
+  font-family: monospace;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.check-item .mark {
+  flex: 0 0 auto;
+  width: 34rpx;
+  color: var(--signal);
+  font-size: 26rpx;
+}
+
+.check-item .mark.bad {
+  color: var(--danger);
+}
+
+.check-item .txt {
+  flex: 1;
+  color: var(--ink-muted);
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.view-canvas {
+  width: 100%;
+  height: 840rpx;
+  background: var(--surface-3);
+  border-radius: 12rpx;
+}

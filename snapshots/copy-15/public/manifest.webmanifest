@@ -1,0 +1,21 @@
+{
+  "name": "KINETIX 体序",
+  "short_name": "KINETIX",
+  "description": "照片体态分析与训练优先级：本地姿态识别、训练处方、打卡追踪。",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080a09",
+  "theme_color": "#080a09",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/static/static",
+    "pages/live/live"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#080a09",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "KINETIX 识别验证",
+    "backgroundColor": "#080a09",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#737c74",
+    "selectedColor": "#c9ff38",
+    "backgroundColor": "#0f1210",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/static/static",
+        "text": "静态图检测"
+      },
+      {
+        "pagePath": "pages/live/live",
+        "text": "实时检测"
+      }
+    ]
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于实时检测人体关键点，判断站位与取景是否合格"
+    }
+  },
+  "requiredBackgroundModes": [],
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

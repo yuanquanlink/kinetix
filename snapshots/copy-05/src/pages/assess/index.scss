@@ -1,0 +1,153 @@
+.assess {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 100rpx;
+  box-sizing: border-box;
+}
+
+.panel {
+  margin-bottom: 32rpx;
+  padding: 36rpx 32rpx;
+  background: var(--surface-1);
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 12rpx;
+  color: var(--ink-subtle);
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}
+
+.title {
+  display: block;
+  margin-bottom: 16rpx;
+  color: var(--ink);
+  font-size: 40rpx;
+  font-weight: 500;
+}
+
+.desc {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.slots {
+  display: flex;
+  gap: 20rpx;
+  margin: 36rpx 0 12rpx;
+}
+
+.slot {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 400rpx;
+  overflow: hidden;
+  background: var(--surface-3);
+  border: 2rpx dashed var(--line-strong);
+  border-radius: 16rpx;
+}
+
+.slot.has-file {
+  border-style: solid;
+  border-color: var(--signal);
+}
+
+.slot-img {
+  width: 100%;
+  height: 100%;
+}
+
+.slot-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.slot-index {
+  color: var(--signal);
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.slot-label {
+  margin-top: 16rpx;
+  color: var(--ink);
+  font-size: 27rpx;
+}
+
+.slot-guide {
+  margin-top: 10rpx;
+  color: var(--ink-subtle);
+  font-size: 21rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  margin-top: 36rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn.primary {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+.hint {
+  display: block;
+  margin-top: 20rpx;
+  color: var(--ink-subtle);
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.hint.warn {
+  color: var(--warning);
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.stat-row .k {
+  color: var(--ink-muted);
+  font-size: 25rpx;
+}
+
+.stat-row .v {
+  color: var(--signal);
+  font-size: 28rpx;
+  font-family: monospace;
+}
+
+.score {
+  display: block;
+  margin: 12rpx 0 20rpx;
+  color: var(--signal);
+  font-size: 76rpx;
+  font-weight: 500;
+  line-height: 1;
+}

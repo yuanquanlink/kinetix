@@ -1,0 +1,29 @@
+/* KINETIX 体序 · 全局视觉基调（对齐 Web 版 globals.css / DESIGN.md） */
+page {
+  --canvas: #080a09;
+  --surface-1: #0f1210;
+  --surface-2: #151916;
+  --surface-3: #1b201c;
+  --line: #262c27;
+  --line-strong: #3a423b;
+  --ink: #f4f7f2;
+  --ink-muted: #b5bdb4;
+  --ink-subtle: #737c74;
+  --signal: #c9ff38;
+  --signal-ink: #101408;
+  --warning: #ffcb66;
+  --danger: #ff7b72;
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.6;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--ink-subtle);
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+}

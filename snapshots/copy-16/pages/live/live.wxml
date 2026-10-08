@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="panel">
+    <text class="eyebrow">STEP 02 · 实时检测</text>
+    <text class="title">取景实时引导</text>
+    <text class="desc">每 700ms 抽一帧送入 VKSession，实时判断是否完整入镜、距离是否合适。用来验证帧率与长时间运行的稳定性。</text>
+    <button class="btn" bindtap="onToggle">{{running ? '停止检测' : '开始检测'}}</button>
+    <text class="hint">{{status}}</text>
+    <text class="hint err" wx:if="{{error}}">{{error}}</text>
+  </view>
+
+  <view class="panel">
+    <text class="eyebrow">相机画面</text>
+    <view class="cam-wrap">
+      <camera device-position="front" flash="off" class="cam" binderror="onCameraError"></camera>
+      <view class="cam-overlay" wx:if="{{!running}}">
+        <text class="hint">相机未启动</text>
+      </view>
+    </view>
+    <text class="hint">提示：先站到离手机约 2~3 米处，让全身入镜，再观察下方提示变化。</text>
+  </view>
+
+  <view class="panel" wx:if="{{quality}}">
+    <text class="eyebrow">实时判断</text>
+    <text class="desc">{{quality.headline}}</text>
+    <view class="check-item" wx:for="{{quality.checks}}" wx:key="key">
+      <text class="mark {{item.ok ? '' : 'bad'}}">{{item.ok ? '✓' : '✕'}}</text>
+      <text class="txt">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <text class="eyebrow">性能实测 · 决定方案是否可行</text>
+    <view class="stat-row">
+      <text class="k">实际可用帧率</text>
+      <text class="v">{{fps}} fps</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">单帧检测耗时</text>
+      <text class="v">{{costMs}} ms</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">关键点总数</text>
+      <text class="v">{{totalCount}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="k">有效点数</text>
+      <text class="v">{{pointCount}}</text>
+    </view>
+  </view>
+</view>

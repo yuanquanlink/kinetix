@@ -1,0 +1,1 @@
+CREATE INDEX `assessment_session_created_idx` ON `assessments` (`session_id`,`created_at`);

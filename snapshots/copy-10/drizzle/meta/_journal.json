@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1785412586413,
+      "tag": "0000_spotty_famine",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1785413054225,
+      "tag": "0001_naive_doorman",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1789124909165,
+      "tag": "0002_early_gateway",
+      "breakpoints": true
+    }
+  ]
+}

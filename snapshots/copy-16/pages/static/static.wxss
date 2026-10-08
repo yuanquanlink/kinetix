@@ -1,0 +1,4 @@
+/* 静态图检测页：样式主要复用 app.wxss，这里只做少量补充 */
+.view-canvas {
+  height: 900rpx;
+}

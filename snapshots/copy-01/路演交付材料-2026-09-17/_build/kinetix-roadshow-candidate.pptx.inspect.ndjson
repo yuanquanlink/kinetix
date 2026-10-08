@@ -1,0 +1,270 @@
+{"kind":"deck","id":"pr/pg1ndd","name":"Deck"}
+{"kind":"layout","layoutId":"16ebeba9-680c-4804-9665-c0ffc5df7247","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"2ed656ea-22ef-47f7-b18f-daf38d5d6f88","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/locp11","slide":1,"title":"KINETIX","textShapes":5}
+{"kind":"shape","id":"sh/1gn6xgji","slide":1,"bbox":[0,0,690,720]}
+{"kind":"textbox","id":"sh/0ve54vix","slide":1,"text":"KINETIX","textPreview":"KINETIX","textChars":7,"textLines":1,"bbox":[72,86,480,54]}
+{"kind":"textbox","id":"sh/ni5ozq18","slide":1,"text":"体序智练","textPreview":"体序智练","textChars":4,"textLines":1,"bbox":[72,154,510,86]}
+{"kind":"textbox","id":"sh/mhwn6l0n","slide":1,"text":"基于多视角人体关键点的\n训练优先级决策微信小程序","textPreview":"基于多视角人体关键点的 | 训练优先级决策微信小程序","textChars":24,"textLines":2,"bbox":[72,258,520,128]}
+{"kind":"textbox","id":"sh/9kn610je","slide":1,"text":"从正面、侧面与背面照片提取体态线索，\n把评估结果转化为训练计划和持续反馈。","textPreview":"从正面、侧面与背面照片提取体态线索， | 把评估结果转化为训练计划和持续反馈。","textChars":37,"textLines":2,"bbox":[76,412,500,86]}
+{"kind":"textbox","id":"sh/oje58vit","slide":1,"text":"项目团队：待补充    指导老师：待补充","textPreview":"项目团队：待补充    指导老师：待补充","textChars":20,"textLines":1,"bbox":[76,618,520,28]}
+{"kind":"image","id":"im/3qd4ry9o","slide":1,"name":"","geometry":"roundRect","alt":"抽象人体姿态关键点视觉","bbox":[0,0,1280,720]}
+{"kind":"notes","id":"nt/locp11","slide":1,"text":"开场建议：我们关注的不是给身材打分，而是回答一个更实用的问题：用户当前应该先练什么。项目已完成微信小程序构建、云端后端与数据库部署。封面视觉为抽象技术插画，不代表真实检测结果。"}
+{"kind":"slide","id":"sl/thhwm8","slide":2,"title":"训练决策缺少个人依据","textShapes":11}
+{"kind":"textbox","id":"sh/6pw365oz","slide":2,"text":"训练决策缺少个人依据","textPreview":"训练决策缺少个人依据","textChars":10,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/tsn2hk7q","slide":2,"text":"用户获得大量动作内容，却很难判断自己的优先训练方向","textPreview":"用户获得大量动作内容，却很难判断自己的优先训练方向","textChars":25,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/8rel8f65","slide":2,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/jm5kbqpo","slide":2,"text":"“我知道要练，\n但不知道先练哪里。”","textPreview":"“我知道要练， | 但不知道先练哪里。”","textChars":18,"textLines":2,"bbox":[72,206,520,150]}
+{"kind":"shape","id":"sh/ylc32lo3","slide":2,"bbox":[650,190,4,350]}
+{"kind":"textbox","id":"sh/lon2d07e","slide":2,"text":"训练前","textPreview":"训练前","textChars":3,"textLines":1,"bbox":[704,206,140,34]}
+{"kind":"textbox","id":"sh/knel4v6t","slide":2,"text":"照片条件不统一，体态观察容易受角度、光线和遮挡影响。","textPreview":"照片条件不统一，体态观察容易受角度、光线和遮挡影响。","textChars":26,"textLines":1,"bbox":[704,246,430,66]}
+{"kind":"textbox","id":"sh/bilk7qpc","slide":2,"text":"训练中","textPreview":"训练中","textChars":3,"textLines":1,"bbox":[704,346,140,34]}
+{"kind":"textbox","id":"sh/axcjylor","slide":2,"text":"泛化教程没有结合个人比例、动作控制和训练目标排序。","textPreview":"泛化教程没有结合个人比例、动作控制和训练目标排序。","textChars":25,"textLines":1,"bbox":[704,386,430,66]}
+{"kind":"textbox","id":"sh/4ru1cvyl","slide":2,"text":"训练后","textPreview":"训练后","textChars":3,"textLines":1,"bbox":[704,486,140,34]}
+{"kind":"textbox","id":"sh/5s3250z6","slide":2,"text":"打卡留下了记录，却没有形成下一周期的调整依据。","textPreview":"打卡留下了记录，却没有形成下一周期的调整依据。","textChars":23,"textLines":1,"bbox":[704,526,430,66]}
+{"kind":"textbox","id":"sh/i5cjalgv","slide":2,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/36lk3qhg","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/thhwm8","slide":2,"text":"这一页只描述产品要解决的具体问题，不引用未经验证的市场规模。强调三个断点：采集不规范、内容不个性化、反馈没有进入下一轮计划。"}
+{"kind":"slide","id":"sl/w2vbon","slide":3,"title":"一条可持续的训练闭环","textShapes":20}
+{"kind":"textbox","id":"sh/uhgfitkn","slide":3,"text":"一条可持续的训练闭环","textPreview":"一条可持续的训练闭环","textChars":10,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/h4ryd83y","slide":3,"text":"评估只负责给出起点，真正的价值来自后续训练与反馈","textPreview":"评估只负责给出起点，真正的价值来自后续训练与反馈","textChars":24,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/g3ixk32t","slide":3,"bbox":[64,142,72,4]}
+{"kind":"shape","id":"sh/7epw7ylw","slide":3,"bbox":[92,300,1060,3]}
+{"kind":"textbox","id":"sh/6dgfetkb","slide":3,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[102,276,54,32]}
+{"kind":"shape","id":"sh/tg7y9o32","slide":3,"bbox":[98,267,62,50]}
+{"kind":"textbox","id":"sh/8fyxgj2h","slide":3,"text":"采集","textPreview":"采集","textChars":2,"textLines":1,"bbox":[92,334,125,40]}
+{"kind":"textbox","id":"sh/ja5w3el0","slide":3,"text":"正面、侧面、背面全身照","textPreview":"正面、侧面、背面全身照","textChars":11,"textLines":1,"bbox":[92,384,140,72]}
+{"kind":"textbox","id":"sh/y9wfa9kf","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[322,276,54,32]}
+{"kind":"textbox","id":"sh/g72t43mh","slide":3,"text":"评估","textPreview":"评估","textChars":2,"textLines":1,"bbox":[312,334,125,40]}
+{"kind":"textbox","id":"sh/18bud832","slide":3,"text":"关键点、比例与体态线索","textPreview":"关键点、比例与体态线索","textChars":11,"textLines":1,"bbox":[312,384,140,72]}
+{"kind":"textbox","id":"sh/ulkb2t4b","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[542,276,54,32]}
+{"kind":"textbox","id":"sh/f6tcbylw","slide":3,"text":"排序","textPreview":"排序","textChars":2,"textLines":1,"bbox":[532,334,125,40]}
+{"kind":"textbox","id":"sh/sj2t03m5","slide":3,"text":"形成训练优先级","textPreview":"形成训练优先级","textChars":7,"textLines":1,"bbox":[532,384,140,72]}
+{"kind":"textbox","id":"sh/tkbu983q","slide":3,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[762,276,54,32]}
+{"kind":"textbox","id":"sh/6h0bet4f","slide":3,"text":"执行","textPreview":"执行","textChars":2,"textLines":1,"bbox":[752,334,125,40]}
+{"kind":"textbox","id":"sh/7i9c7yl0","slide":3,"text":"按周期完成计划","textPreview":"按周期完成计划","textChars":7,"textLines":1,"bbox":[752,384,140,72]}
+{"kind":"textbox","id":"sh/cfmtcnmp","slide":3,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[982,276,54,32]}
+{"kind":"textbox","id":"sh/dgvuls3a","slide":3,"text":"反馈","textPreview":"反馈","textChars":2,"textLines":1,"bbox":[972,334,125,40]}
+{"kind":"textbox","id":"sh/lwbu5sve","slide":3,"text":"视频、照片或文字打卡","textPreview":"视频、照片或文字打卡","textChars":10,"textLines":1,"bbox":[972,384,140,72]}
+{"kind":"textbox","id":"sh/kvitwnet","slide":3,"text":"每次反馈都会成为下一周期调整的依据","textPreview":"每次反馈都会成为下一周期调整的依据","textChars":17,"textLines":1,"bbox":[332,528,620,54]}
+{"kind":"textbox","id":"sh/zu9c3id8","slide":3,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/yt0budwn","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/w2vbon","slide":3,"text":"五个环节对应小程序的核心导航和数据结构。介绍时不要把评估当作一次性报告，而要强调评估、计划、打卡、调整构成持续循环。"}
+{"kind":"slide","id":"sl/c9oad2","slide":4,"title":"微信小程序产品形态","textShapes":14}
+{"kind":"textbox","id":"sh/wfyxsb2t","slide":4,"text":"微信小程序产品形态","textPreview":"微信小程序产品形态","textChars":9,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/bepwjql8","slide":4,"text":"用户无需安装新应用，90 秒引导即可进入首次评估","textPreview":"用户无需安装新应用，90 秒引导即可进入首次评估","textChars":24,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/adgvqlkn","slide":4,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/k3yxwv25","slide":4,"text":"首页直接说明评估目标","textPreview":"首页直接说明评估目标","textChars":10,"textLines":1,"bbox":[508,182,610,44]}
+{"kind":"textbox","id":"sh/j2pwnq1k","slide":4,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[510,265,58,32]}
+{"kind":"textbox","id":"sh/yhgfulkz","slide":4,"text":"拍摄前说明隐私和使用边界","textPreview":"拍摄前说明隐私和使用边界","textChars":12,"textLines":1,"bbox":[584,260,500,48]}
+{"kind":"textbox","id":"sh/18nedw36","slide":4,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[510,345,58,32]}
+{"kind":"textbox","id":"sh/07edkr2l","slide":4,"text":"正、侧、背三种轮廓分别引导","textPreview":"正、侧、背三种轮廓分别引导","textChars":13,"textLines":1,"bbox":[584,340,500,48]}
+{"kind":"textbox","id":"sh/218fqxwb","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[510,425,58,32]}
+{"kind":"textbox","id":"sh/32hwz2dw","slide":4,"text":"报告结论直接连接训练计划","textPreview":"报告结论直接连接训练计划","textChars":12,"textLines":1,"bbox":[584,420,500,48]}
+{"kind":"textbox","id":"sh/43qxs7eh","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[510,505,58,32]}
+{"kind":"textbox","id":"sh/p4ze1sv2","slide":4,"text":"账号数据同步到腾讯云数据库","textPreview":"账号数据同步到腾讯云数据库","textChars":13,"textLines":1,"bbox":[584,500,500,48]}
+{"kind":"textbox","id":"sh/q58fuxcn","slide":4,"text":"当前形态：Taro 微信小程序","textPreview":"当前形态：Taro 微信小程序","textChars":15,"textLines":1,"bbox":[510,604,440,30]}
+{"kind":"textbox","id":"sh/r6hw32d8","slide":4,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/craxw7ud","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"image","id":"im/0j6xknm5","slide":4,"name":"","geometry":"roundRect","alt":"KINETIX 微信小程序首页","bbox":[76,166,346,488]}
+{"kind":"notes","id":"nt/c9oad2","slide":4,"text":"这是项目真实界面截图。首页先建立用户预期，再进入 90 秒引导评估。项目使用 Taro 开发，但最终交付和发布目标始终是微信小程序。"}
+{"kind":"slide","id":"sl/588o8q","slide":5,"title":"三视角拍摄与宽容度分级","textShapes":16}
+{"kind":"textbox","id":"sh/3ed4nixc","slide":5,"text":"三视角拍摄与宽容度分级","textPreview":"三视角拍摄与宽容度分级","textChars":11,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/4fmlgnyx","slide":5,"text":"绿色直接通过，黄色提示但允许继续，红色只拦截严重问题","textPreview":"绿色直接通过，黄色提示但允许继续，红色只拦截严重问题","textChars":26,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/5gvmpsfi","slide":5,"bbox":[64,142,72,4]}
+{"kind":"shape","id":"sh/upk3adgv","slide":5,"bbox":[96,196,278,330]}
+{"kind":"textbox","id":"sh/vqtkjih0","slide":5,"text":"正面","textPreview":"正面","textChars":2,"textLines":1,"bbox":[96,218,278,38]}
+{"kind":"shape","id":"sh/gr2lcnyl","slide":5,"bbox":[190,278,90,90]}
+{"kind":"shape","id":"sh/hsvml8f6","slide":5,"bbox":[166,375,138,118]}
+{"kind":"textbox","id":"sh/6lk36tgj","slide":5,"text":"肩髋对称","textPreview":"肩髋对称","textChars":4,"textLines":1,"bbox":[96,548,278,32]}
+{"kind":"shape","id":"sh/7mtkfyh4","slide":5,"bbox":[445,196,278,330]}
+{"kind":"textbox","id":"sh/vedknut8","slide":5,"text":"侧面","textPreview":"侧面","textChars":2,"textLines":1,"bbox":[445,218,278,38]}
+{"kind":"shape","id":"sh/ud4jupcn","slide":5,"bbox":[539,278,90,90]}
+{"kind":"shape","id":"sh/hgv2p4by","slide":5,"bbox":[515,375,138,118]}
+{"kind":"textbox","id":"sh/wfm1wzud","slide":5,"text":"耳肩与躯干","textPreview":"耳肩与躯干","textChars":5,"textLines":1,"bbox":[445,548,278,32]}
+{"kind":"shape","id":"sh/jidkret4","slide":5,"bbox":[794,196,278,330]}
+{"kind":"textbox","id":"sh/ih4jy9cj","slide":5,"text":"背面","textPreview":"背面","textChars":2,"textLines":1,"bbox":[794,218,278,38]}
+{"kind":"shape","id":"sh/54v2t4ba","slide":5,"bbox":[888,278,90,90]}
+{"kind":"shape","id":"sh/43m10zup","slide":5,"bbox":[864,375,138,118]}
+{"kind":"textbox","id":"sh/zmt0fat0","slide":5,"text":"背部轴线","textPreview":"背部轴线","textChars":4,"textLines":1,"bbox":[794,548,278,32]}
+{"kind":"textbox","id":"sh/yl0jm5cf","slide":5,"text":"绿色","textPreview":"绿色","textChars":2,"textLines":1,"bbox":[158,604,70,30]}
+{"kind":"textbox","id":"sh/218nudw3","slide":5,"text":"合格","textPreview":"合格","textChars":2,"textLines":1,"bbox":[226,604,70,30]}
+{"kind":"textbox","id":"sh/32h4nid8","slide":5,"text":"黄色","textPreview":"黄色","textChars":2,"textLines":1,"bbox":[484,604,70,30]}
+{"kind":"textbox","id":"sh/o3q5wnut","slide":5,"text":"提示但可拍","textPreview":"提示但可拍","textChars":5,"textLines":1,"bbox":[552,604,110,30]}
+{"kind":"textbox","id":"sh/p4jmpsve","slide":5,"text":"红色","textPreview":"红色","textChars":2,"textLines":1,"bbox":[836,604,70,30]}
+{"kind":"textbox","id":"sh/ex83qdwr","slide":5,"text":"严重缺失才拦截","textPreview":"严重缺失才拦截","textChars":7,"textLines":1,"bbox":[904,604,160,30]}
+{"kind":"textbox","id":"sh/fyh4jydc","slide":5,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/gzq5s3ex","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/588o8q","slide":5,"text":"拍摄引导采用宽容策略，目标是减少反复重拍。连续多帧出现同一问题才提示，黄色状态允许用户继续并在报告中标注误差。"}
+{"kind":"slide","id":"sl/8pru3m","slide":6,"title":"人体关键点与规则计算","textShapes":22}
+{"kind":"textbox","id":"sh/1knyx4fu","slide":6,"text":"人体关键点与规则计算","textPreview":"人体关键点与规则计算","textChars":10,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/exwz29g3","slide":6,"text":"MediaPipe Pose 提取 33 个关键点，CPU 环境即可运行","textPreview":"MediaPipe Pose 提取 33 个关键点，CPU 环境即可运行","textChars":36,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/zy5gvuxo","slide":6,"bbox":[64,142,72,4]}
+{"kind":"shape","id":"sh/cvux0zyx","slide":6,"bbox":[58,220,200,128]}
+{"kind":"textbox","id":"sh/dwnyt4fi","slide":6,"text":"多视角输入","textPreview":"多视角输入","textChars":5,"textLines":1,"bbox":[74,240,168,34]}
+{"kind":"textbox","id":"sh/qtcfypg7","slide":6,"text":"正面 / 侧面 / 背面","textPreview":"正面 / 侧面 / 背面","textChars":12,"textLines":1,"bbox":[76,282,164,48]}
+{"kind":"textbox","id":"sh/rulgruxc","slide":6,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[263,255,36,50]}
+{"kind":"shape","id":"sh/wryhcjeh","slide":6,"bbox":[302,220,200,128]}
+{"kind":"textbox","id":"sh/xs7y5of2","slide":6,"text":"关键点提取","textPreview":"关键点提取","textChars":5,"textLines":1,"bbox":[318,240,168,34]}
+{"kind":"textbox","id":"sh/hczq5of6","slide":6,"text":"肩、髋、膝、踝等 33 点","textPreview":"肩、髋、膝、踝等 33 点","textChars":13,"textLines":1,"bbox":[320,282,164,48]}
+{"kind":"textbox","id":"sh/wbq9wjel","slide":6,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[507,255,36,50]}
+{"kind":"shape","id":"sh/vah83ex0","slide":6,"bbox":[546,220,200,128]}
+{"kind":"textbox","id":"sh/u98ru9wf","slide":6,"text":"质量校验","textPreview":"质量校验","textChars":4,"textLines":1,"bbox":[562,240,168,34]}
+{"kind":"textbox","id":"sh/98fq1ofu","slide":6,"text":"完整度、居中、占比、倾斜","textPreview":"完整度、居中、占比、倾斜","textChars":12,"textLines":1,"bbox":[564,282,164,48]}
+{"kind":"textbox","id":"sh/8n69sje9","slide":6,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[751,255,36,50]}
+{"kind":"shape","id":"sh/7mx8zex4","slide":6,"bbox":[790,220,200,128]}
+{"kind":"textbox","id":"sh/mlorq9wj","slide":6,"text":"比例与体态","textPreview":"比例与体态","textChars":5,"textLines":1,"bbox":[806,240,168,34]}
+{"kind":"textbox","id":"sh/t4jad8fe","slide":6,"text":"距离、角度、相对位置","textPreview":"距离、角度、相对位置","textChars":10,"textLines":1,"bbox":[808,282,164,48]}
+{"kind":"textbox","id":"sh/sja943et","slide":6,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[995,255,36,50]}
+{"kind":"shape","id":"sh/cz2lwbq1","slide":6,"bbox":[1034,220,200,128]}
+{"kind":"textbox","id":"sh/d0b2pg7m","slide":6,"text":"训练排序","textPreview":"训练排序","textChars":4,"textLines":1,"bbox":[1050,240,168,34]}
+{"kind":"textbox","id":"sh/qxk3u18v","slide":6,"text":"按目标与偏差权重排序","textPreview":"按目标与偏差权重排序","textChars":10,"textLines":1,"bbox":[1052,282,164,48]}
+{"kind":"textbox","id":"sh/bytkn6pg","slide":6,"text":"肩髋比 = 肩宽 / 髋宽","textPreview":"肩髋比 = 肩宽 / 髋宽","textChars":13,"textLines":1,"bbox":[118,430,310,34]}
+{"kind":"textbox","id":"sh/ovi1sbq5","slide":6,"text":"头身比 = 身高 / 头长","textPreview":"头身比 = 身高 / 头长","textChars":13,"textLines":1,"bbox":[490,430,300,34]}
+{"kind":"textbox","id":"sh/pwr2lw7q","slide":6,"text":"膝轴线偏移 = 膝点到髋踝轴线距离 / 身高","textPreview":"膝轴线偏移 = 膝点到髋踝轴线距离 / 身高","textChars":22,"textLines":1,"bbox":[800,430,380,55]}
+{"kind":"textbox","id":"sh/2t0jq18z","slide":6,"text":"输出属于训练参考，不作医疗诊断。拍摄条件和二维投影会影响估计精度。","textPreview":"输出属于训练参考，不作医疗诊断。拍摄条件和二维投影会影响估计精度。","textChars":33,"textLines":1,"bbox":[180,554,920,52]}
+{"kind":"textbox","id":"sh/3u9kj6pk","slide":6,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/gri1orqt","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/8pru3m","slide":6,"text":"算法采用可解释规则，不把二维照片包装成精确医学测量。关键点只在置信度达到阈值后参与计算，拍摄偏差会降低报告置信度。"}
+{"kind":"slide","id":"sl/lgasea","slide":7,"title":"报告把检测结果转化为训练语言","textShapes":13}
+{"kind":"textbox","id":"sh/vqdwvul4","slide":7,"text":"报告把检测结果转化为训练语言","textPreview":"报告把检测结果转化为训练语言","textChars":14,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/wrmxoz2p","slide":7,"text":"体型结构、身体比例、体态线索和训练优先级在同一页面呈现","textPreview":"体型结构、身体比例、体态线索和训练优先级在同一页面呈现","textChars":27,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/hsvex43a","slide":7,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/judwzelg","slide":7,"text":"报告输出","textPreview":"报告输出","textChars":4,"textLines":1,"bbox":[520,184,280,42]}
+{"kind":"textbox","id":"sh/4vmxsj2l","slide":7,"text":"体型结构倾向","textPreview":"体型结构倾向","textChars":6,"textLines":1,"bbox":[522,260,260,32]}
+{"kind":"textbox","id":"sh/5wve1o36","slide":7,"text":"直筒、梨型、倒三角等结构分类","textPreview":"直筒、梨型、倒三角等结构分类","textChars":14,"textLines":1,"bbox":[522,296,600,38]}
+{"kind":"textbox","id":"sh/6xofutkr","slide":7,"text":"身材比例","textPreview":"身材比例","textChars":4,"textLines":1,"bbox":[522,364,260,32]}
+{"kind":"textbox","id":"sh/ryxw3elc","slide":7,"text":"头肩比、头身比、肩髋比、腿长指数","textPreview":"头肩比、头身比、肩髋比、腿长指数","textChars":16,"textLines":1,"bbox":[522,400,600,38]}
+{"kind":"textbox","id":"sh/fmtcbe54","slide":7,"text":"体态线索","textPreview":"体态线索","textChars":4,"textLines":1,"bbox":[522,468,260,32]}
+{"kind":"textbox","id":"sh/u1kb2t4z","slide":7,"text":"肩线、耳肩偏移、骨盆线与膝轴线","textPreview":"肩线、耳肩偏移、骨盆线与膝轴线","textChars":15,"textLines":1,"bbox":[522,504,600,38]}
+{"kind":"textbox","id":"sh/hobudona","slide":7,"text":"诚实标注","textPreview":"诚实标注","textChars":4,"textLines":1,"bbox":[522,572,260,32]}
+{"kind":"textbox","id":"sh/gn2t4jmp","slide":7,"text":"显示置信度和拍摄误差，不评价外貌","textPreview":"显示置信度和拍摄误差，不评价外貌","textChars":16,"textLines":1,"bbox":[522,608,600,38]}
+{"kind":"textbox","id":"sh/7y9c7e58","slide":7,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/6x0by94n","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"image","id":"im/nexor6tc","slide":7,"name":"","geometry":"roundRect","alt":"身材体型评估报告页面","bbox":[74,160,370,500]}
+{"kind":"notes","id":"nt/lgasea","slide":7,"text":"截图来自真实产品报告页。3D 展示采用轻量比例模型，用于帮助用户理解结构，不宣称是真实身体复刻。"}
+{"kind":"slide","id":"sl/rzw5rf","slide":8,"title":"报告直接生成训练计划","textShapes":13}
+{"kind":"textbox","id":"sh/mhwnap4j","slide":8,"text":"报告直接生成训练计划","textPreview":"报告直接生成训练计划","textChars":10,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/94nml43a","slide":8,"text":"计划根据报告重点、训练目标、周期和每周频率形成可执行安排","textPreview":"计划根据报告重点、训练目标、周期和每周频率形成可执行安排","textChars":28,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/83e5czmp","slide":8,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/ydcn6p4n","slide":8,"text":"从结论到行动","textPreview":"从结论到行动","textChars":6,"textLines":1,"bbox":[86,182,520,46]}
+{"kind":"textbox","id":"sh/lgnmhk3y","slide":8,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[92,276,55,30]}
+{"kind":"textbox","id":"sh/0fu58fmd","slide":8,"text":"报告给出训练重点顺序","textPreview":"报告给出训练重点顺序","textChars":10,"textLines":1,"bbox":[168,270,470,42]}
+{"kind":"textbox","id":"sh/japorelc","slide":8,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[92,356,55,30]}
+{"kind":"textbox","id":"sh/i9gni94r","slide":8,"text":"用户选择塑形、力量、活动或体能目标","textPreview":"用户选择塑形、力量、活动或体能目标","textChars":17,"textLines":1,"bbox":[168,350,500,56]}
+{"kind":"textbox","id":"sh/0futobmp","slide":8,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[92,452,55,30]}
+{"kind":"textbox","id":"sh/1g3uxg3a","slide":8,"text":"系统生成 4 / 8 / 12 周训练节奏","textPreview":"系统生成 4 / 8 / 12 周训练节奏","textChars":21,"textLines":1,"bbox":[168,446,480,42]}
+{"kind":"textbox","id":"sh/edcbml4z","slide":8,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[92,532,55,30]}
+{"kind":"textbox","id":"sh/felcvqlk","slide":8,"text":"后续评估重新排序训练重点","textPreview":"后续评估重新排序训练重点","textChars":12,"textLines":1,"bbox":[168,526,470,42]}
+{"kind":"textbox","id":"sh/sbutkbmt","slide":8,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/dc3utg3e","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"image","id":"im/ahkn2143","slide":8,"name":"","geometry":"roundRect","alt":"报告联动训练计划页面","bbox":[760,160,360,500]}
+{"kind":"notes","id":"nt/rzw5rf","slide":8,"text":"这一页强调评估不是终点。计划页已经支持报告联动、目标选择、周期和训练频率配置。"}
+{"kind":"slide","id":"sl/2yk4r7","slide":9,"title":"打卡证据按准确度分层","textShapes":14}
+{"kind":"textbox","id":"sh/18bip4fm","slide":9,"text":"打卡证据按准确度分层","textPreview":"打卡证据按准确度分层","textChars":10,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/e50jepgb","slide":9,"text":"系统明确区分视频、照片和文字，不把不同证据当成同等可靠","textPreview":"系统明确区分视频、照片和文字，不把不同证据当成同等可靠","textChars":27,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/f6t0nuxw","slide":9,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/ob21kzed","slide":9,"text":"视频","textPreview":"视频","textChars":2,"textLines":1,"bbox":[90,206,120,42]}
+{"kind":"textbox","id":"sh/pcbit4fy","slide":9,"text":"最多抽取 24 帧","textPreview":"最多抽取 24 帧","textChars":9,"textLines":1,"bbox":[90,251,180,28]}
+{"kind":"shape","id":"sh/29kjipw7","slide":9,"bbox":[286,212,860,48]}
+{"kind":"textbox","id":"sh/nat0ruxs","slide":9,"text":"动作幅度、稳定性与多帧一致性","textPreview":"动作幅度、稳定性与多帧一致性","textChars":14,"textLines":1,"bbox":[304,220,824,30]}
+{"kind":"textbox","id":"sh/czm1oje9","slide":9,"text":"照片","textPreview":"照片","textChars":2,"textLines":1,"bbox":[90,338,120,42]}
+{"kind":"textbox","id":"sh/x0vixofu","slide":9,"text":"单帧关键点","textPreview":"单帧关键点","textChars":5,"textLines":1,"bbox":[90,383,180,28]}
+{"kind":"shape","id":"sh/xwjihkr6","slide":9,"bbox":[286,344,650,48]}
+{"kind":"textbox","id":"sh/wva18fal","slide":9,"text":"静态姿势与关键点可见度","textPreview":"静态姿势与关键点可见度","textChars":11,"textLines":1,"bbox":[304,352,614,30]}
+{"kind":"textbox","id":"sh/vu10fat0","slide":9,"text":"文字","textPreview":"文字","textChars":2,"textLines":1,"bbox":[90,470,120,42]}
+{"kind":"textbox","id":"sh/atsj65sf","slide":9,"text":"用户自述","textPreview":"用户自述","textChars":4,"textLines":1,"bbox":[90,515,180,28]}
+{"kind":"shape","id":"sh/50jilkr2","slide":9,"bbox":[286,476,430,48]}
+{"kind":"textbox","id":"sh/kza1cfah","slide":9,"text":"按填写标准生成低置信度反馈","textPreview":"按填写标准生成低置信度反馈","textChars":13,"textLines":1,"bbox":[304,484,394,30]}
+{"kind":"textbox","id":"sh/jy10ja9w","slide":9,"text":"出现疼痛、麻木或明显受限时，系统优先给出停止加量和专业咨询提示。","textPreview":"出现疼痛、麻木或明显受限时，系统优先给出停止加量和专业咨询提示。","textChars":32,"textLines":1,"bbox":[160,610,960,42]}
+{"kind":"textbox","id":"sh/ixsjapsb","slide":9,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/l4zi90by","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/2yk4r7","slide":9,"text":"视频分析精度来自多帧证据，不代表医学诊断。文字打卡要求用户填写完成度、稳定性、主观用力和不适情况，系统会降低其置信度。"}
+{"kind":"slide","id":"sl/bbyckq","slide":10,"title":"已上线的技术架构","textShapes":19}
+{"kind":"textbox","id":"sh/e1g3e5g7","slide":10,"text":"已上线的技术架构","textPreview":"已上线的技术架构","textChars":8,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/147mpkfi","slide":10,"text":"微信小程序、FastAPI 服务和 PostgreSQL 数据库形成完整云端链路","textPreview":"微信小程序、FastAPI 服务和 PostgreSQL 数据库形成完整云端链路","textChars":40,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/03ylgfyd","slide":10,"bbox":[64,142,72,4]}
+{"kind":"shape","id":"sh/ry5kjqhg","slide":10,"bbox":[72,238,230,190]}
+{"kind":"textbox","id":"sh/qxw3algv","slide":10,"text":"Taro 微信小程序","textPreview":"Taro 微信小程序","textChars":10,"textLines":1,"bbox":[88,270,198,38]}
+{"kind":"textbox","id":"sh/d07ml0fm","slide":10,"text":"拍摄、报告、计划、打卡、管理员端","textPreview":"拍摄、报告、计划、打卡、管理员端","textChars":16,"textLines":1,"bbox":[90,326,194,70]}
+{"kind":"textbox","id":"sh/czylcvy1","slide":10,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[324,300,46,56]}
+{"kind":"shape","id":"sh/bu94vux0","slide":10,"bbox":[382,238,240,190]}
+{"kind":"textbox","id":"sh/at03mpgf","slide":10,"text":"CloudBase Run","textPreview":"CloudBase Run","textChars":13,"textLines":1,"bbox":[398,270,208,38]}
+{"kind":"textbox","id":"sh/gvadgfa5","slide":10,"text":"FastAPI 容器服务\n公开 HTTPS 与小程序访问","textPreview":"FastAPI 容器服务 | 公开 HTTPS 与小程序访问","textChars":28,"textLines":2,"bbox":[400,326,204,70]}
+{"kind":"textbox","id":"sh/hwjepkbq","slide":10,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[644,300,46,56]}
+{"kind":"shape","id":"sh/u9svepcz","slide":10,"bbox":[702,238,220,190]}
+{"kind":"textbox","id":"sh/va1wnutk","slide":10,"text":"分析引擎","textPreview":"分析引擎","textChars":4,"textLines":1,"bbox":[718,270,188,38]}
+{"kind":"textbox","id":"sh/87qdcfut","slide":10,"text":"MediaPipe Pose\n比例与体态规则","textPreview":"MediaPipe Pose | 比例与体态规则","textChars":22,"textLines":2,"bbox":[720,326,184,70]}
+{"kind":"textbox","id":"sh/98jelkbe","slide":10,"text":"›","textPreview":"›","textChars":1,"textLines":1,"bbox":[944,300,46,56]}
+{"kind":"shape","id":"sh/m58va5c3","slide":10,"bbox":[1002,238,210,190]}
+{"kind":"textbox","id":"sh/76hwjat8","slide":10,"text":"PostgreSQL","textPreview":"PostgreSQL","textChars":10,"textLines":1,"bbox":[1018,270,178,38]}
+{"kind":"textbox","id":"sh/k3qd8vux","slide":10,"text":"用户、评估、计划\n打卡、反馈、审计","textPreview":"用户、评估、计划 | 打卡、反馈、审计","textChars":17,"textLines":2,"bbox":[1020,326,174,70]}
+{"kind":"textbox","id":"sh/l4zeh0bi","slide":10,"text":"环境：kinetix-prod-d7g69tt5p561e636c","textPreview":"环境：kinetix-prod-d7g69tt5p561e636c","textChars":33,"textLines":1,"bbox":[100,512,440,28]}
+{"kind":"textbox","id":"sh/1o72pszu","slide":10,"text":"服务：kinetix-api","textPreview":"服务：kinetix-api","textChars":14,"textLines":1,"bbox":[100,550,320,28]}
+{"kind":"textbox","id":"sh/0nylw7i9","slide":10,"text":"健康检查：status ok / cloudbase-postgresql","textPreview":"健康检查：status ok / cloudbase-postgresql","textChars":37,"textLines":1,"bbox":[560,512,560,30]}
+{"kind":"textbox","id":"sh/fmpkn2h4","slide":10,"text":"最小实例 0，最大实例 1，适合当前比赛演示与低成本试运行","textPreview":"最小实例 0，最大实例 1，适合当前比赛演示与低成本试运行","textChars":29,"textLines":1,"bbox":[560,554,610,40]}
+{"kind":"textbox","id":"sh/elg3ux0j","slide":10,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/dk72lszy","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/bbyckq","slide":10,"text":"架构已真实部署，不是设计图。后端运行在 CloudBase Run，数据库为 CloudBase PostgreSQL。当前使用 CPU 推理和单实例上限，适合比赛演示与早期试运行。"}
+{"kind":"slide","id":"sl/xlly80","slide":11,"title":"隐私与安全边界","textShapes":14}
+{"kind":"textbox","id":"sh/jmd8napg","slide":11,"text":"隐私与安全边界","textPreview":"隐私与安全边界","textChars":7,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/knm9wf61","slide":11,"text":"身体照片属于敏感信息，产品从授权、存储和结论表达三个层面降低风险","textPreview":"身体照片属于敏感信息，产品从授权、存储和结论表达三个层面降低风险","textChars":32,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/lovqpknm","slide":11,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/axk7q5oz","slide":11,"text":"01  明确授权","textPreview":"01  明确授权","textChars":8,"textLines":1,"bbox":[96,180,240,36]}
+{"kind":"textbox","id":"sh/byt8japk","slide":11,"text":"上传前单独说明用途，用户可撤回照片分析授权","textPreview":"上传前单独说明用途，用户可撤回照片分析授权","textChars":21,"textLines":1,"bbox":[350,178,780,44]}
+{"kind":"shape","id":"sh/wz29sv65","slide":11,"bbox":[96,234,1034,2]}
+{"kind":"textbox","id":"sh/x0vql07q","slide":11,"text":"02  原图清理","textPreview":"02  原图清理","textChars":8,"textLines":1,"bbox":[96,268,240,36]}
+{"kind":"textbox","id":"sh/utor2po3","slide":11,"text":"服务完成分析后清理原图，数据库保存结构化结果","textPreview":"服务完成分析后清理原图，数据库保存结构化结果","textChars":22,"textLines":1,"bbox":[350,266,780,44]}
+{"kind":"shape","id":"sh/vux8vu5o","slide":11,"bbox":[96,322,1034,2]}
+{"kind":"textbox","id":"sh/3e58vmxg","slide":11,"text":"03  数据隔离","textPreview":"03  数据隔离","textChars":8,"textLines":1,"bbox":[96,356,240,36]}
+{"kind":"textbox","id":"sh/2dw72hgv","slide":11,"text":"账号会话、用户归属和管理员权限由服务端校验","textPreview":"账号会话、用户归属和管理员权限由服务端校验","textChars":21,"textLines":1,"bbox":[350,354,780,44]}
+{"kind":"shape","id":"sh/pgnqxwf6","slide":11,"bbox":[96,410,1034,2]}
+{"kind":"textbox","id":"sh/4fep4ryl","slide":11,"text":"04  结果边界","textPreview":"04  结果边界","textChars":8,"textLines":1,"bbox":[96,444,240,36]}
+{"kind":"textbox","id":"sh/rip8z6xc","slide":11,"text":"报告标注置信度与拍摄误差，不作医疗诊断","textPreview":"报告标注置信度与拍摄误差，不作医疗诊断","textChars":19,"textLines":1,"bbox":[350,442,780,44]}
+{"kind":"shape","id":"sh/qhw761gr","slide":11,"bbox":[96,498,1034,2]}
+{"kind":"textbox","id":"sh/dk7q1wfi","slide":11,"text":"05  安全运维","textPreview":"05  安全运维","textChars":8,"textLines":1,"bbox":[96,532,240,36]}
+{"kind":"textbox","id":"sh/cjyp8byx","slide":11,"text":"API 密钥只存云端环境变量，管理员操作保留审计记录","textPreview":"API 密钥只存云端环境变量，管理员操作保留审计记录","textChars":26,"textLines":1,"bbox":[350,530,780,44]}
+{"kind":"shape","id":"sh/zmp836xo","slide":11,"bbox":[96,586,1034,2]}
+{"kind":"textbox","id":"sh/elg7a1g3","slide":11,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/utkji947","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/xlly80","slide":11,"text":"比赛演示时主动说明隐私边界。微信正式发布前还需要在公众平台完成用户隐私保护指引、合法域名和备案审核。"}
+{"kind":"slide","id":"sl/l2jmsd","slide":12,"title":"当前验证状态","textShapes":22}
+{"kind":"textbox","id":"sh/ahgb25sr","slide":12,"text":"当前验证状态","textPreview":"当前验证状态","textChars":6,"textLines":1,"bbox":[64,42,1148,64]}
+{"kind":"textbox","id":"sh/x4radkb2","slide":12,"text":"用可复核的工程证据说明项目完成度，不用虚构用户增长","textPreview":"用可复核的工程证据说明项目完成度，不用虚构用户增长","textChars":25,"textLines":1,"bbox":[66,104,1110,38]}
+{"kind":"shape","id":"sh/cjit4fax","slide":12,"bbox":[64,142,72,4]}
+{"kind":"textbox","id":"sh/z69sfat8","slide":12,"text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[76,192,240,92]}
+{"kind":"textbox","id":"sh/y50b65sn","slide":12,"text":"后端自动化测试","textPreview":"后端自动化测试","textChars":7,"textLines":1,"bbox":[76,290,240,34]}
+{"kind":"textbox","id":"sh/l8rahkbe","slide":12,"text":"注册登录、权限、打卡与算法边界","textPreview":"注册登录、权限、打卡与算法边界","textChars":15,"textLines":1,"bbox":[86,336,220,58]}
+{"kind":"textbox","id":"sh/k7it8fat","slide":12,"text":"28","textPreview":"28","textChars":2,"textLines":1,"bbox":[370,192,240,92]}
+{"kind":"textbox","id":"sh/7a9sjutk","slide":12,"text":"线上 API 路径","textPreview":"线上 API 路径","textChars":9,"textLines":1,"bbox":[370,290,240,34]}
+{"kind":"textbox","id":"sh/m90bapsz","slide":12,"text":"OpenAPI 可读取","textPreview":"OpenAPI 可读取","textChars":11,"textLines":1,"bbox":[380,336,220,58]}
+{"kind":"textbox","id":"sh/cz29s361","slide":12,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[664,192,240,92]}
+{"kind":"textbox","id":"sh/d0bq18nm","slide":12,"text":"云端业务表","textPreview":"云端业务表","textChars":5,"textLines":1,"bbox":[664,290,240,34]}
+{"kind":"textbox","id":"sh/qd0rqtob","slide":12,"text":"用户、评估、计划、反馈与审计","textPreview":"用户、评估、计划、反馈与审计","textChars":14,"textLines":1,"bbox":[674,336,220,58]}
+{"kind":"textbox","id":"sh/bet8zy5w","slide":12,"text":"9","textPreview":"9","textChars":1,"textLines":1,"bbox":[958,192,240,92]}
+{"kind":"textbox","id":"sh/0329w36d","slide":12,"text":"小程序页面","textPreview":"小程序页面","textChars":5,"textLines":1,"bbox":[958,290,240,34]}
+{"kind":"textbox","id":"sh/l4bq58ny","slide":12,"text":"首页到管理员端","textPreview":"首页到管理员端","textChars":7,"textLines":1,"bbox":[968,336,220,58]}
+{"kind":"shape","id":"sh/y1krudo7","slide":12,"bbox":[86,454,1100,3]}
+{"kind":"textbox","id":"sh/z2t83y5s","slide":12,"text":"已完成","textPreview":"已完成","textChars":3,"textLines":1,"bbox":[100,490,150,32]}
+{"kind":"textbox","id":"sh/87m90n69","slide":12,"text":"云后端、PostgreSQL、管理员账号、小程序生产构建","textPreview":"云后端、PostgreSQL、管理员账号、小程序生产构建","textChars":28,"textLines":1,"bbox":[260,486,850,42]}
+{"kind":"textbox","id":"sh/98va9snu","slide":12,"text":"仍需人工","textPreview":"仍需人工","textChars":4,"textLines":1,"bbox":[100,554,150,32]}
+{"kind":"textbox","id":"sh/horqdsfy","slide":12,"text":"微信公众平台合法域名、隐私指引、备案与提交审核","textPreview":"微信公众平台合法域名、隐私指引、备案与提交审核","textChars":23,"textLines":1,"bbox":[260,550,850,42]}
+{"kind":"textbox","id":"sh/gni9knyd","slide":12,"text":"待真实验证","textPreview":"待真实验证","textChars":5,"textLines":1,"bbox":[100,618,150,32]}
+{"kind":"textbox","id":"sh/vm98bix8","slide":12,"text":"真实用户规模、付费转化与长期训练效果","textPreview":"真实用户规模、付费转化与长期训练效果","textChars":18,"textLines":1,"bbox":[260,614,850,42]}
+{"kind":"textbox","id":"sh/ul0ridgn","slide":12,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/5sbqhsfa","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/l2jmsd","slide":12,"text":"工程数字来自 2026-09-17 的实际检查。当前没有足够真实用户数据，因此不展示增长率、留存率或商业收入。"}
+{"kind":"slide","id":"sl/d1k54q","slide":13,"title":"KINETIX","textShapes":11}
+{"kind":"textbox","id":"sh/2x0vqh4j","slide":13,"text":"KINETIX","textPreview":"KINETIX","textChars":7,"textLines":1,"bbox":[72,74,320,42]}
+{"kind":"textbox","id":"sh/p0belw3a","slide":13,"text":"让每次训练，\n都有更清楚的优先级。","textPreview":"让每次训练， | 都有更清楚的优先级。","textChars":17,"textLines":2,"bbox":[72,156,660,142]}
+{"kind":"textbox","id":"sh/oz2dsrmp","slide":13,"text":"近期目标","textPreview":"近期目标","textChars":4,"textLines":1,"bbox":[76,368,150,34]}
+{"kind":"textbox","id":"sh/fu9cf25s","slide":13,"text":"完成微信审核，邀请首批真实用户测试拍摄通过率、报告理解度和训练计划完成率。","textPreview":"完成微信审核，邀请首批真实用户测试拍摄通过率、报告理解度和训练计划完成率。","textChars":37,"textLines":1,"bbox":[76,410,640,80]}
+{"kind":"textbox","id":"sh/et0vmx4n","slide":13,"text":"后续方向","textPreview":"后续方向","textChars":4,"textLines":1,"bbox":[76,522,150,34]}
+{"kind":"textbox","id":"sh/1wruhcny","slide":13,"text":"优化移动端实时关键点提示，评估预制 3D 模型与 SMPL 服务的成本，再决定是否升级。","textPreview":"优化移动端实时关键点提示，评估预制 3D 模型与 SMPL 服务的成本，再决定是否升级。","textChars":44,"textLines":1,"bbox":[76,564,680,70]}
+{"kind":"shape","id":"sh/0vido7md","slide":13,"bbox":[824,124,340,430]}
+{"kind":"textbox","id":"sh/zqdwr6lc","slide":13,"text":"团队信息","textPreview":"团队信息","textChars":4,"textLines":1,"bbox":[862,170,260,38]}
+{"kind":"textbox","id":"sh/ypkvy14r","slide":13,"text":"团队名称：待补充\n\n项目负责人：待补充\n\n团队成员：待补充\n\n指导老师：待补充\n\n学校 / 学院：待补充","textPreview":"团队名称：待补充 |  | 项目负责人：待补充 |  | 团队成员：待补充 |  | 指导老师：待补充 |  | 学校 / 学院：待补充","textChars":52,"textLines":9,"bbox":[862,244,260,248]}
+{"kind":"textbox","id":"sh/wn21sf21","slide":13,"text":"谢谢","textPreview":"谢谢","textChars":2,"textLines":1,"bbox":[974,596,140,46]}
+{"kind":"textbox","id":"sh/xob21kjm","slide":13,"text":"KINETIX 体序智练","textPreview":"KINETIX 体序智练","textChars":12,"textLines":1,"bbox":[64,676,320,24]}
+{"kind":"textbox","id":"sh/alkjqpkb","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1160,676,54,24]}
+{"kind":"notes","id":"nt/d1k54q","slide":13,"text":"结尾不要承诺尚未完成的实时 3D 重建。当前优先完成微信审核和真实用户测试，再用数据决定后续模型投入。团队信息请在赛前补齐。"}
