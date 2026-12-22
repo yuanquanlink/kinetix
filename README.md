@@ -1,45 +1,30 @@
 # KINETIX 体序智练
 
-健身与体态分析项目的源码归档，包含 Web、API 和微信小程序相关版本。
+**面向健身与体态分析场景的全栈项目源码归档**，涵盖浏览器端 MediaPipe 姿态分析 Web 应用、FastAPI 后端服务与 Taro 微信小程序。
 
-**状态：暂停开发；2026-10-09 整理公开源码。** 本次没有重新构建、部署或进行真机测试。
+> **Status: Archived (2026-10-09)** — 保留不同开发阶段快照；本次归档未重新构建、部署或真机测试。
 
-## 从哪里开始
+## 架构与模块方向
+
+- **Web 端**：浏览器端体态/姿态分析（MediaPipe）、训练计划与体态报告界面
+- **API 端**：FastAPI 后端服务（账号会话、计划/打卡/反馈、评估逻辑与审计日志）
+- **小程序端**：基于 Taro 的微信小程序实现与版本材料
+
+## 目录导航
 
 | 入口 | 内容 |
 | --- | --- |
-| `snapshots/copy-01/latest-2026-09-12/KINETIX/` | Web 项目副本 |
-| `snapshots/copy-01/latest-2026-09-12/kinetix-api/` | API 服务副本 |
-| `snapshots/copy-01/latest-2026-09-12/kinetix-taro/` | Taro 小程序源码与版本材料 |
-| `snapshots/copy-03/` | Next.js Web 副本 |
-| 其他 `snapshots/copy-XX/` | 不同阶段的源码或成品快照 |
-
-目录中的日期和命名来自原文件，不代表本次已确认哪份是最新版。各副本不自动合并；优先阅读对应目录中的 README、依赖文件和配置说明。
-
-## 项目方向
-
-- 浏览器端体态/姿态分析，相关 Web 版本使用 MediaPipe。
-- 健身训练与体态报告页面。
-- 独立 API 服务及微信小程序相关实现。
-
-不同版本功能范围可能不同。目录存在不代表功能已验收或线上服务可用。
+| `snapshots/copy-01/latest-2026-09-12/KINETIX/` | Web 项目快照 |
+| `snapshots/copy-01/latest-2026-09-12/kinetix-api/` | FastAPI 后端服务快照 |
+| `snapshots/copy-01/latest-2026-09-12/kinetix-taro/` | Taro 微信小程序源码 |
+| `snapshots/copy-03/` | Next.js Web 版本快照 |
+| 其他 `snapshots/copy-XX/` | 不同迭代阶段的源码归档 |
 
 ## 恢复开发
 
-1. 在上表中选择一个版本并进入该目录。
-2. 阅读该版本的 README，使用其锁定依赖对应的包管理器。
-3. Web 版本根据 `package.json` 的 `dev` / `build` 命令运行；相关版本要求 Node.js >=22.13.0。
-4. Taro 版本根据其说明执行 `build:weapp`，再用微信开发者工具打开对应构建目录。
-5. API 版本按其 README 配置运行环境；数据库、真实密钥和用户资料不包含在公开仓库中。
+1. 进入对应子目录并阅读该副本自身的 README。
+2. **Web 版本**：按 `package.json` 执行 `dev` / `build`（相关版本要求 `Node.js >= 22.13.0`）。
+3. **Taro 小程序**：执行 `build:weapp`，使用微信开发者工具打开构建输出目录。
+4. **FastAPI 服务**：按 README 配置 Python 环境与环境变量；公开仓库不含数据库、真实密钥与用户资料。
 
-演示账号或默认密码仅用于本地演示；对外部署前必须修改并配置鉴权。不要直接执行未知用途的安装、清理或部署脚本。
-
-## 公开归档范围
-
-源码、必要的模型/资源文件及各副本文档已保留。数据库临时文件、API 运行数据和测试图片未公开；机器专属路径已作通用化处理。原始完整归档及 Git 历史继续在本地保存。
-
-查看 [版本目录清单](SNAPSHOTS.md) 和 [公开归档说明](PUBLIC-ARCHIVE.md)。`SOURCE-MANIFEST.json` 记录公开文件的 SHA-256，不包含原电脑绝对路径。
-
-## 第三方与授权
-
-第三方库、模型和资源遵循各自许可证。此次没有给整个归档自动添加统一开源许可证；公开可见不表示所有第三方材料均可无限制再分发。恢复开发前应核对相关授权。
+> 对外部署前请务必替换演示账号/默认密码并配置鉴权。完整清单与边界见 [SNAPSHOTS.md](SNAPSHOTS.md)、[PUBLIC-ARCHIVE.md](PUBLIC-ARCHIVE.md) 与 `SOURCE-MANIFEST.json`。第三方库与模型遵循各自许可证。
